@@ -1,21 +1,20 @@
-import { motion } from 'framer-motion'
-import { Magnetic } from './motion.jsx'
-import { profile } from '../data.js'
+import { Fragment } from "react";
+import { motion } from "framer-motion";
+import { Magnetic } from "./motion.jsx";
+import { profile } from "../data.js";
 
-const ease = [0.22, 1, 0.36, 1]
+const ease = [0.22, 1, 0.36, 1];
 
 const headline = [
-  { text: 'I build', accent: false },
-  { text: 'fast,', accent: true },
-  { text: 'secure', accent: true },
-  { text: 'websites', accent: false },
-  { text: 'for', accent: false },
-  { text: 'small', accent: false },
-  { text: 'businesses.', accent: false },
-]
+  { text: "Hi,", accent: false },
+  { text: "I\u2019m", accent: false },
+  { text: "Bijen.", accent: true, br: true },
+  { text: "I", accent: false },
+  { text: "build", accent: false },
+  { text: "websites.", accent: false },
+];
 
-
-const liveSites = ['chinowithlove.vercel.app', 'ruchinailstudio.com']
+const liveSites = ["ndrfarrier.store", "ruchinailstudio.com"];
 
 export default function Hero() {
   return (
@@ -29,21 +28,27 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease }}
           >
-            <span className="dot" aria-hidden="true" /> Freelance web developer · {profile.location}
+            <span className="dot" aria-hidden="true" /> Freelance web developer
           </motion.p>
 
-          <h1 className="headline" aria-label="I build fast, secure websites for small businesses.">
+          <h1
+            className="headline"
+            aria-label={"Hi, I\u2019m Zen. I build websites."}
+          >
             {headline.map((w, i) => (
-              <span className="word-mask" key={i} aria-hidden="true">
-                <motion.span
-                  className={'word' + (w.accent ? ' accent' : '')}
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, delay: 0.25 + i * 0.07, ease }}
-                >
-                  {w.text}
-                </motion.span>
-              </span>
+              <Fragment key={i}>
+                <span className="word-mask" aria-hidden="true">
+                  <motion.span
+                    className={"word" + (w.accent ? " accent" : "")}
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.9, delay: 0.25 + i * 0.07, ease }}
+                  >
+                    {w.text}
+                  </motion.span>
+                </span>
+                {w.br && <br />}
+              </Fragment>
             ))}
           </h1>
 
@@ -53,8 +58,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.95, ease }}
           >
-            Hi, I&rsquo;m {profile.name} ({profile.fullName}), a freelance web developer. I build websites, online
-            stores, booking systems and admin panels.
+            Based in {profile.location}. Online stores, booking systems, admin
+            panels and everything in between.
           </motion.p>
 
           <motion.div
@@ -64,10 +69,14 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 1.1, ease }}
           >
             <Magnetic>
-              <a className="btn primary" href="#work">View my work</a>
+              <a className="btn primary" href="#work">
+                View my work
+              </a>
             </Magnetic>
             <Magnetic>
-              <a className="btn ghost" href="#contact">Get in touch</a>
+              <a className="btn ghost" href="#contact">
+                Get in touch
+              </a>
             </Magnetic>
           </motion.div>
         </div>
@@ -81,11 +90,13 @@ export default function Hero() {
           <motion.div
             className="code-card"
             animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             aria-hidden="true"
           >
             <div className="code-bar">
-              <i /><i /><i />
+              <i />
+              <i />
+              <i />
               <span>live projects</span>
             </div>
             <ul className="live-list">
@@ -115,11 +126,11 @@ export default function Hero() {
         <motion.span
           aria-hidden="true"
           animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
         >
           ↓
         </motion.span>
       </motion.a>
     </section>
-  )
+  );
 }

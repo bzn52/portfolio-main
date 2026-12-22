@@ -22,7 +22,8 @@ export const projects = [
       "Hero carousel, brand shop page, password-reset tooling",
     ],
     tags: ["PHP", "PDO", "MySQL", "JWT", "JavaScript"],
-    href: "",
+    href: "https://ndrfarrier.store",
+    hrefLabel: "ndrfarrier.store",
   },
   {
     id: "02",
@@ -47,7 +48,7 @@ export const projects = [
 ];
 
 export const skillGroups = [
-  { label: "Backend", items: ["PHP", "PDO", "MySQL", "SQL", "JWT auth"] },
+  { label: "Backend", items: ["Supabase", "PHP", "MySQL", "PDO", "JWT auth"] },
   {
     label: "Frontend",
     items: ["React", "Vite", "JavaScript", "HTML & CSS", "Responsive UI"],
