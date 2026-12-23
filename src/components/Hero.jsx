@@ -8,13 +8,13 @@ const ease = [0.22, 1, 0.36, 1];
 const headline = [
   { text: "Hi,", accent: false },
   { text: "I\u2019m", accent: false },
-  { text: "Bijen.", accent: true, br: true },
+  { text: "Bizen.", accent: true, br: true },
   { text: "I", accent: false },
   { text: "build", accent: false },
   { text: "websites.", accent: false },
 ];
 
-const liveSites = ["ndrfarrier.store", "ruchinailstudio.com"];
+const liveSites = ["chinowithlove.vercel.app", "ruchinailstudio.com"];
 
 export default function Hero() {
   return (
@@ -58,8 +58,9 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.95, ease }}
           >
-            Based in {profile.location}. Online stores, booking systems, admin
-            panels and everything in between.
+            Based in {profile.location}. I design and develop websites, online
+            stores, booking systems and custom admin panels for small
+            businesses.
           </motion.p>
 
           <motion.div

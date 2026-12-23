@@ -1,5 +1,5 @@
-import { Reveal } from './motion.jsx'
-import { facts } from '../data.js'
+import { Reveal } from "./motion.jsx";
+import { facts } from "../data.js";
 
 export default function About() {
   return (
@@ -10,13 +10,16 @@ export default function About() {
         </Reveal>
         <div className="about-grid">
           <Reveal delay={0.05}>
-            <h2 className="h2">Backends that are secure by default, interfaces that stay out of the way.</h2>
+            <h2 className="h2">Secure, reliable websites, built with care.</h2>
           </Reveal>
           <div className="about-side">
             <Reveal delay={0.1}>
               <p className="body">
-                I&rsquo;m a freelance web developer. I build sites for small businesses and clients, from online stores to
-                booking systems. I care about the unglamorous parts: security, clean admin tools, pages that load fast.
+                I&rsquo;m a freelance web developer based in Kathmandu, Nepal. I
+                design and build websites for small businesses and clients, from
+                online stores to booking systems and admin tools. My work
+                focuses on security, maintainability and a clean, responsive
+                experience on every device.
               </p>
             </Reveal>
             <Reveal delay={0.18}>
@@ -33,5 +36,5 @@ export default function About() {
         </div>
       </div>
     </section>
-  )
+  );
 }

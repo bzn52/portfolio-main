@@ -1,5 +1,5 @@
-import { Reveal, Magnetic } from './motion.jsx'
-import { profile } from '../data.js'
+import { Reveal, Magnetic } from "./motion.jsx";
+import { profile } from "../data.js";
 
 export default function Contact() {
   return (
@@ -15,8 +15,9 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="body contact-copy">
-            I take on freelance projects: websites, online stores, booking systems and custom admin panels. Send a
-            message and tell me what you need.
+            I&rsquo;m available for freelance work: websites, online stores,
+            booking systems and custom admin panels. Send me a message with a
+            few details about your project and I&rsquo;ll get back to you.
           </p>
         </Reveal>
         <Reveal delay={0.2}>
@@ -26,18 +27,21 @@ export default function Contact() {
                 <a
                   className="btn primary"
                   href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(
-                    'Hi Zen, I found your portfolio and I have a project in mind.'
+                    "Hi Zen, I found your portfolio and I have a project in mind.",
                   )}`}
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  WhatsApp · {profile.whatsappDisplay} <span aria-hidden="true">↗</span>
+                  WhatsApp · {profile.whatsappDisplay}{" "}
+                  <span aria-hidden="true">↗</span>
                 </a>
               </Magnetic>
             )}
             {profile.email && (
               <Magnetic>
-                <a className="btn ghost" href={`mailto:${profile.email}`}>Email me</a>
+                <a className="btn ghost" href={`mailto:${profile.email}`}>
+                  Email me
+                </a>
               </Magnetic>
             )}
             <Magnetic>
@@ -47,12 +51,13 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                GitHub · @{profile.githubHandle} <span aria-hidden="true">↗</span>
+                GitHub · @{profile.githubHandle}{" "}
+                <span aria-hidden="true">↗</span>
               </a>
             </Magnetic>
           </div>
         </Reveal>
       </div>
     </section>
-  )
+  );
 }

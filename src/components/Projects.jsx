@@ -1,33 +1,37 @@
-import { motion, useMotionValue, useSpring } from 'framer-motion'
-import { Reveal } from './motion.jsx'
-import { projects } from '../data.js'
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { Reveal } from "./motion.jsx";
+import { projects } from "../data.js";
 
 function Card({ p, index }) {
-  const rx = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 })
-  const ry = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 })
+  const rx = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
+  const ry = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
 
   const onMove = (e) => {
-    const el = e.currentTarget
-    const r = el.getBoundingClientRect()
-    const px = (e.clientX - r.left) / r.width
-    const py = (e.clientY - r.top) / r.height
-    ry.set((px - 0.5) * 8)
-    rx.set(-(py - 0.5) * 8)
-    el.style.setProperty('--mx', `${px * 100}%`)
-    el.style.setProperty('--my', `${py * 100}%`)
-  }
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    ry.set((px - 0.5) * 8);
+    rx.set(-(py - 0.5) * 8);
+    el.style.setProperty("--mx", `${px * 100}%`);
+    el.style.setProperty("--my", `${py * 100}%`);
+  };
   const onLeave = () => {
-    rx.set(0)
-    ry.set(0)
-  }
+    rx.set(0);
+    ry.set(0);
+  };
 
   return (
     <motion.article
       className="card"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{
+        duration: 0.7,
+        delay: (index % 2) * 0.1,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -49,12 +53,17 @@ function Card({ p, index }) {
         ))}
       </ul>
       {p.href && (
-        <a className="card-link" href={p.href} target="_blank" rel="noreferrer noopener">
-          {p.hrefLabel || 'Visit site'} <span aria-hidden="true">↗</span>
+        <a
+          className="card-link"
+          href={p.href}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          {p.hrefLabel || "Visit site"} <span aria-hidden="true">↗</span>
         </a>
       )}
     </motion.article>
-  )
+  );
 }
 
 export default function Projects() {
@@ -65,7 +74,7 @@ export default function Projects() {
           <p className="eyebrow">Selected work</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="h2">Things I&rsquo;ve built.</h2>
+          <h2 className="h2">Selected projects.</h2>
         </Reveal>
         <div className="card-grid">
           {projects.map((p, i) => (
@@ -74,5 +83,5 @@ export default function Projects() {
         </div>
       </div>
     </section>
-  )
+  );
 }

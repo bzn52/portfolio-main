@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion'
-import { Reveal } from './motion.jsx'
-import { skillGroups } from '../data.js'
+import { motion } from "framer-motion";
+import { Reveal } from "./motion.jsx";
+import { skillGroups } from "../data.js";
 
-const all = skillGroups.flatMap((g) => g.items)
+const all = skillGroups.flatMap((g) => g.items);
 
 export default function Skills() {
   return (
@@ -12,7 +12,7 @@ export default function Skills() {
           <p className="eyebrow">Skills</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="h2">What I work with.</h2>
+          <h2 className="h2">Technical skills.</h2>
         </Reveal>
 
         <div className="skill-grid">
@@ -22,8 +22,12 @@ export default function Skills() {
               key={g.label}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                duration: 0.6,
+                delay: i * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               whileHover={{ y: -6 }}
             >
               <h3>{g.label}</h3>
@@ -52,5 +56,5 @@ export default function Skills() {
         </div>
       </div>
     </section>
-  )
+  );
 }
