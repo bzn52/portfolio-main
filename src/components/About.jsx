@@ -16,8 +16,8 @@ export default function About() {
             <Reveal delay={0.1}>
               <p className="body">
                 I&rsquo;m a freelance web developer based in Kathmandu, Nepal. I
-                design and build websites for small businesses and clients, from
-                online stores to booking systems and admin tools. My work
+                design and build websites and web applications for clients, from
+                e-commerce platforms to booking systems and admin tools. My work
                 focuses on security, maintainability and a clean, responsive
                 experience on every device.
               </p>

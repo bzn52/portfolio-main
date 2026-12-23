@@ -9,12 +9,16 @@ const headline = [
   { text: "Hi,", accent: false },
   { text: "I\u2019m", accent: false },
   { text: "Bizen.", accent: true, br: true },
-  { text: "I", accent: false },
-  { text: "build", accent: false },
-  { text: "websites.", accent: false },
+  { text: "Modern", accent: false },
+  { text: "web", accent: false },
+  { text: "solutions.", accent: false },
 ];
 
-const liveSites = ["chinowithlove.vercel.app", "ruchinailstudio.com"];
+const liveSites = [
+  "ndrfarrier.store",
+  "chinowithlove.vercel.app",
+  "ruchinailstudio.com",
+];
 
 export default function Hero() {
   return (
@@ -33,7 +37,7 @@ export default function Hero() {
 
           <h1
             className="headline"
-            aria-label={"Hi, I\u2019m Zen. I build websites."}
+            aria-label={"Hi, I\u2019m Bizen. Modern web solutions."}
           >
             {headline.map((w, i) => (
               <Fragment key={i}>
@@ -58,9 +62,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.95, ease }}
           >
-            Based in {profile.location}. I design and develop websites, online
-            stores, booking systems and custom admin panels for small
-            businesses.
+            Based in {profile.location}. Websites, e-commerce platforms, booking
+            systems and custom admin panels.
           </motion.p>
 
           <motion.div

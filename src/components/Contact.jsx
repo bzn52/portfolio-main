@@ -27,12 +27,12 @@ export default function Contact() {
                 <a
                   className="btn primary"
                   href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(
-                    "Hi Zen, I found your portfolio and I have a project in mind.",
+                    "Hi Bizen, I found your portfolio and I have a project in mind.",
                   )}`}
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  WhatsApp · {profile.whatsappDisplay}{" "}
+                  WhatsApp | {profile.whatsappDisplay}{" "}
                   <span aria-hidden="true">↗</span>
                 </a>
               </Magnetic>
@@ -51,7 +51,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                GitHub · @{profile.githubHandle}{" "}
+                GitHub | @{profile.githubHandle}{" "}
                 <span aria-hidden="true">↗</span>
               </a>
             </Magnetic>

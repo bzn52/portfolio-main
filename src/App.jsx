@@ -29,7 +29,7 @@ export default function App() {
             © {new Date().getFullYear()} {profile.fullName}
           </span>
           <span>
-            {profile.site} · {profile.location}
+            {profile.site} | {profile.location}
           </span>
         </div>
       </footer>
